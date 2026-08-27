@@ -15,3 +15,11 @@ services:
         sync: false
       - key: DNS_SERVERS
         value: 1.1.1.1,8.8.8.8
+  - type: web
+    name: campus-voice-web
+    runtime: static
+    buildCommand: npm install && npm --prefix client install && npm run build
+    staticPublishPath: ./client/dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
