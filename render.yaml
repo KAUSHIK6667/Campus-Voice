@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: campus-voice-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: DNS_SERVERS
+        value: 1.1.1.1,8.8.8.8
